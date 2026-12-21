@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-20T19:27:21+00:00",
+  "generated_at_utc": "2026-12-21T22:42:01+00:00",
   "package_version": "0.1.1",
   "source": "EIA-930 six-month balance files, https://www.eia.gov/electricity/gridmonitor/",
   "first_date": "2015-07-01",
-  "last_date": "2026-12-20",
+  "last_date": "2026-12-21",
   "balancing_authorities_total": 72,
   "balancing_authorities_scored": 58,
-  "ba_days_scored": 215129,
-  "hours_scored": 5156349,
+  "ba_days_scored": 215181,
+  "hours_scored": 5157589,
   "eligible_balancing_authorities": 44,
   "eligibility_rule": "at least 180 scored days, mean demand >= 500 MW, and |median daily bias| <= 25%",
   "excluded_for_series_mismatch": [
@@ -19,21 +19,21 @@
     {
       "ba": "PSEI",
       "region": "NW",
-      "median_daily_bias_pct": -0.2931
+      "median_daily_bias_pct": -0.2937
     }
   ],
-  "demand_weighted_mape_eligible": 0.03570497541139017,
-  "median_ba_mape_eligible": 0.0423561130608463,
-  "share_of_ba_days_under_forecast_at_peak_eligible": 0.59552239669852,
-  "p99_under_forecast_at_peak_eligible": -0.2795737632026615,
+  "demand_weighted_mape_eligible": 0.03570678636447158,
+  "median_ba_mape_eligible": 0.04235722791352479,
+  "share_of_ba_days_under_forecast_at_peak_eligible": 0.5955315603083119,
+  "p99_under_forecast_at_peak_eligible": -0.27959308553224194,
   "worst_single_day_under_forecast_at_peak_eligible": {
     "ba": "PACE",
     "date": "2016-04-02",
     "peak_hour_pct_error": -0.5,
     "peak_demand_mw": 10048.0
   },
-  "share_of_scored_hours_imputed": 2.13329237411975e-06,
-  "hours_flagged_implausible": 116008,
+  "share_of_scored_hours_imputed": 2.1327794828164864e-06,
+  "hours_flagged_implausible": 116029,
   "implausible_rule": "forecast/demand outside [1/2, 2], or forecast <= 0; excluded from error metrics",
   "recent_window_days": 30,
   "ranking_overall_top5": [
@@ -41,36 +41,36 @@
       "rank": 1,
       "ba": "PGE",
       "region": "NW",
-      "mape": 0.018154776108730734,
-      "days": 4112
+      "mape": 0.01815566684237274,
+      "days": 4113
     },
     {
       "rank": 2,
       "ba": "BPAT",
       "region": "NW",
-      "mape": 0.01991616838614931,
-      "days": 4188
+      "mape": 0.019918633515671823,
+      "days": 4189
     },
     {
       "rank": 3,
       "ba": "TVA",
       "region": "TEN",
-      "mape": 0.02222200710319008,
-      "days": 4154
+      "mape": 0.022220684474779526,
+      "days": 4155
     },
     {
       "rank": 4,
       "ba": "ERCO",
       "region": "TEX",
-      "mape": 0.02432725139610175,
-      "days": 4175
+      "mape": 0.02432236389197546,
+      "days": 4176
     },
     {
       "rank": 5,
       "ba": "GCPD",
       "region": "NW",
-      "mape": 0.02455929927382105,
-      "days": 4188
+      "mape": 0.024555710144771436,
+      "days": 4189
     }
   ],
   "ranking_overall_bottom5": [
@@ -85,29 +85,29 @@
       "rank": 41,
       "ba": "WALC",
       "region": "SW",
-      "mape": 0.1013163879316526,
-      "days": 4166
+      "mape": 0.10137042487895236,
+      "days": 4167
     },
     {
       "rank": 42,
       "ba": "SWPW",
       "region": "NW",
-      "mape": 0.10246096787000039,
-      "days": 243
+      "mape": 0.10283266930217128,
+      "days": 244
     },
     {
       "rank": 43,
       "ba": "TEPC",
       "region": "SW",
-      "mape": 0.10880277544013384,
-      "days": 3886
+      "mape": 0.10877877553239633,
+      "days": 3887
     },
     {
       "rank": 44,
       "ba": "FPC",
       "region": "FLA",
-      "mape": 0.2209085226564342,
-      "days": 4169
+      "mape": 0.2209157742272994,
+      "days": 4170
     }
   ]
 }
