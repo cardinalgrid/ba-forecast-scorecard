@@ -13,6 +13,7 @@ Conventions
 * ``peak_hour_pct_error``: forecast error at the hour of the *actual* daily peak, as a share of
   that peak. This is the number that matters for reserve adequacy.
 * ``peak_mw_pct_error``: (max forecast - max demand) / max demand for the day, regardless of hour.
+  Both maxima are taken over the valid hours only, like every other error metric.
 * ``imputed_share``: share of scored hours where EIA imputed the demand value.
 """
 
@@ -43,6 +44,8 @@ def daily_scores(df: pd.DataFrame, min_hours: int = MIN_HOURS_PER_DAY) -> pd.Dat
     d["abs_pct"] = np.where(d["valid"], np.abs(d["err"]) / d["demand"], np.nan)
     d["pct"] = np.where(d["valid"], d["err"] / d["demand"], np.nan)
     d["sq"] = d["err"] ** 2
+    d["demand_v"] = d["demand"].where(d["valid"])
+    d["forecast_v"] = d["forecast"].where(d["valid"])
     d["imp_valid"] = d["valid"] & d["demand_imputed"].astype(bool)
 
     g = d.groupby(["ba", "date"], sort=True)
@@ -55,8 +58,8 @@ def daily_scores(df: pd.DataFrame, min_hours: int = MIN_HOURS_PER_DAY) -> pd.Dat
         bias_mw=("err", "mean"),
         rmse_mw=("sq", "mean"),
         mean_demand_mw=("demand", "mean"),
-        peak_demand_mw=("demand", "max"),
-        peak_forecast_mw=("forecast", "max"),
+        peak_demand_mw=("demand_v", "max"),
+        peak_forecast_mw=("forecast_v", "max"),
         imputed_hours=("imp_valid", "sum"),
         hours_implausible=("implausible", "sum"),
     ).reset_index()

@@ -49,7 +49,7 @@ pytest -q
 - `error = forecast - demand` (MW); positive = over-forecast.
 - `mape`, `bias_pct`, `rmse_mw` per BA-day, then hour-weighted across days.
 - `peak_hour_pct_error`: error at the hour of the *actual* daily peak, as a share of that peak.
-- `peak_mw_pct_error`: (max forecast - max demand) / max demand for the day.
+- `peak_mw_pct_error`: (max forecast - max demand) / max demand for the day, over valid hours only.
 - A BA-day needs at least 20 valid hours to be scored. Hours with demand or forecast <= 0 are excluded; hours with forecast/demand outside [1/2, 2] are flagged `implausible` and excluded (a data problem, not a forecast miss; wide enough to keep every documented extreme-weather miss, narrow enough to drop unit errors and partial reports).
 - Rankings include BAs with at least 180 scored days, mean demand of at least 500 MW, and |median daily bias| <= 25%; BAs beyond that bias are listed in `results/excluded_series_mismatch.csv` as series mismatches.
 
