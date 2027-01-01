@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-31T21:29:03+00:00",
+  "generated_at_utc": "2027-01-01T21:46:38+00:00",
   "package_version": "0.1.1",
   "source": "EIA-930 six-month balance files, https://www.eia.gov/electricity/gridmonitor/",
   "first_date": "2015-07-01",
-  "last_date": "2026-12-31",
+  "last_date": "2027-01-01",
   "balancing_authorities_total": 72,
   "balancing_authorities_scored": 58,
   "ba_days_scored": 215695,
